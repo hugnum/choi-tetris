@@ -266,8 +266,35 @@ function handleAction(action) {
 
 startBtn.addEventListener("click", () => paused ? togglePause() : startGame());
 pauseBtn.addEventListener("click", togglePause);
+
+let holdDelay = null;
+let holdRepeat = null;
+
+function stopHold() {
+  clearTimeout(holdDelay);
+  clearInterval(holdRepeat);
+  holdDelay = null;
+  holdRepeat = null;
+}
+
 document.querySelectorAll("[data-action]").forEach(button => {
-  button.addEventListener("pointerdown", e => { e.preventDefault(); handleAction(button.dataset.action); });
+  button.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    stopHold();
+    button.setPointerCapture(e.pointerId);
+
+    const action = button.dataset.action;
+    handleAction(action);
+
+    if (action === "left" || action === "right" || action === "down") {
+      holdDelay = setTimeout(() => {
+        holdRepeat = setInterval(() => handleAction(action), 65);
+      }, 180);
+    }
+  });
+  button.addEventListener("pointerup", stopHold);
+  button.addEventListener("pointercancel", stopHold);
+  button.addEventListener("lostpointercapture", stopHold);
 });
 
 document.addEventListener("keydown", e => {
