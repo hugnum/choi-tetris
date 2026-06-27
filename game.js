@@ -267,6 +267,10 @@ function handleAction(action) {
 startBtn.addEventListener("click", () => paused ? togglePause() : startGame());
 pauseBtn.addEventListener("click", togglePause);
 
+const gameShell = document.querySelector(".game-shell");
+gameShell.addEventListener("contextmenu", event => event.preventDefault());
+gameShell.addEventListener("selectstart", event => event.preventDefault());
+
 let holdDelay = null;
 let holdRepeat = null;
 
