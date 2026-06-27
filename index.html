@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="모바일에서 즐기는 최책임테트">
+  <title>최책임테트</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">CHOI'S BLOCK LAB</p>
+        <h1>최책임<span>테트</span></h1>
+      </div>
+      <button id="pauseBtn" class="icon-button" aria-label="일시정지">Ⅱ</button>
+    </header>
+
+    <section class="stage-wrap" aria-label="게임 화면">
+      <div class="board-frame">
+        <canvas id="board" width="300" height="600"></canvas>
+        <div id="overlay" class="overlay">
+          <p id="overlayKicker">READY?</p>
+          <h2 id="overlayTitle">블록을<br>정리할 시간</h2>
+          <button id="startBtn" class="primary-button">게임 시작</button>
+        </div>
+      </div>
+
+      <aside class="dashboard">
+        <div class="stat score-stat">
+          <span>SCORE</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span>LINES</span><strong id="lines">0</strong></div>
+          <div class="stat"><span>LEVEL</span><strong id="level">1</strong></div>
+        </div>
+        <div class="next-box">
+          <span>NEXT</span>
+          <canvas id="next" width="96" height="96"></canvas>
+        </div>
+        <div class="best-box"><span>BEST</span><strong id="best">0</strong></div>
+      </aside>
+    </section>
+
+    <section class="controls" aria-label="게임 조작">
+      <button data-action="left" aria-label="왼쪽 이동">←</button>
+      <button data-action="rotate" class="rotate" aria-label="회전">↻</button>
+      <button data-action="right" aria-label="오른쪽 이동">→</button>
+      <button data-action="down" aria-label="아래로 이동">↓</button>
+      <button data-action="drop" class="drop" aria-label="즉시 내리기">DROP</button>
+    </section>
+    <p class="hint">버튼을 누르거나 화면을 좌우로 밀어 조작하세요</p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
